@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0b0f1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Root Layout ─────────────────────────────────────────────────────────── */
+
+.wa-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a2a4a 0%, #0b0f1a 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.wa-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+
+.wa-card {
+  width: 420px;
+  max-width: 96vw;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.wa-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.wa-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #5b7fa6;
+  margin-bottom: 8px;
+}
+
+.wa-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  color: #e8f0fe;
+  line-height: 1.1;
+}
+
+.wa-title span {
+  font-style: italic;
+  color: #6ea8fe;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────────── */
+
+.wa-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.wa-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #e8f0fe;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.wa-input::placeholder {
+  color: #3d5470;
+}
+
+.wa-input:focus {
+  border-color: #6ea8fe;
+  background: rgba(110, 168, 254, 0.07);
+}
+
+.wa-btn {
+  background: #2563eb;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.wa-btn:hover {
+  background: #3b82f6;
+}
+
+.wa-btn:active {
+  transform: scale(0.97);
+}
+
+.wa-btn:disabled {
+  background: #1e3a5f;
+  color: #4a6fa5;
+  cursor: not-allowed;
+}
+
+/* ── Error ───────────────────────────────────────────────────────────────── */
+
+.wa-error {
+  font-size: 13px;
+  color: #f87171;
+  text-align: center;
+  margin-bottom: 12px;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* ── Weather Panel ───────────────────────────────────────────────────────── */
+
+.wa-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+.wa-banner {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.4s;
+}
+
+.wa-body {
+  padding: 28px;
+}
+
+/* ── City Row ────────────────────────────────────────────────────────────── */
+
+.wa-city-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.wa-city {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  color: #e8f0fe;
+  text-transform: capitalize;
+}
+
+.wa-icon {
+  font-size: 28px;
+}
+
+.wa-desc {
+  font-size: 14px;
+  color: #5b7fa6;
+  text-transform: capitalize;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+/* ── Temperature ─────────────────────────────────────────────────────────── */
+
+.wa-temp-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 64px;
+  color: #6ea8fe;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.wa-temp-big sup {
+  font-size: 28px;
+  vertical-align: super;
+}
+
+.wa-feels {
+  font-size: 13px;
+  color: #4a6fa5;
+  margin-bottom: 28px;
+}
+
+/* ── Stats Grid ──────────────────────────────────────────────────────────── */
+
+.wa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.wa-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.wa-stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #3d5470;
+  margin-bottom: 6px;
+}
+
+.wa-stat-value {
+  font-size: 18px;
+  font-weight: 500;
+  color: #c7deff;
+}
+
+.wa-stat-unit {
+  font-size: 11px;
+  color: #4a6fa5;
+}
+
+/* ── Divider & Min/Max ───────────────────────────────────────────────────── */
+
+.wa-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 24px 0;
+}
+
+.wa-minmax {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #4a6fa5;
+}
+
+.wa-minmax span:first-child {
+  color: #60a5fa;
+}
+
+.wa-minmax span:last-child {
+  color: #f87171;
+}
+
+/* ── Loading ─────────────────────────────────────────────────────────────── */
+
+.wa-loading {
+  text-align: center;
+  padding: 40px 0;
+  color: #3d5470;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.wa-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  margin-right: 8px;
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+}

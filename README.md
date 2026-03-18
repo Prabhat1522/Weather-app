@@ -1,16 +1,73 @@
-# React + Vite
+🌦️ Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React-based Weather Application that allows users to search for any city and view real-time weather information including temperature, humidity, and weather conditions. The project uses a clean UI and dynamic data fetching to provide an interactive user experience.
 
-Currently, two official plugins are available:
+📌 Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The Weather App is a responsive web application built using React and Vite. It fetches real-time weather data from a weather API and displays useful information such as:
 
-## React Compiler
+🌡️ Temperature
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+💧 Humidity
 
-## Expanding the ESLint configuration
+🌤️ Weather condition
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🌍 City-based weather search
+
+This project demonstrates API integration, component-based architecture, and modern frontend development practices.
+
+🚀 Features
+
+✔ Search weather by city name
+✔ Real-time weather data display
+✔ Responsive and user-friendly UI
+✔ Component-based React architecture
+✔ Fast development with Vite
+✔ Clean CSS styling and layout
+
+🛠️ Tech Stack
+
+Frontend
+
+React.js
+
+Vite
+
+JavaScript (ES6+)
+
+HTML5
+
+CSS3
+
+Other Tools
+
+API Integration
+
+npm
+
+Git & GitHub
+<img width="1919" height="909" alt="image" src="https://github.com/user-attachments/assets/bfe07dd3-ca36-44f0-bcb9-e46d430dcb70" />
+
+🎯 Learning Outcomes
+
+Through this project, I learned:
+
+React component architecture
+
+API integration in React
+
+State management using React Hooks
+
+Creating reusable UI components
+
+Modern frontend development using Vite
+
+📌 Future Improvements
+
+🌎 Add geolocation-based weather detection
+
+📅 Add 5-day weather forecast
+
+🌙 Add dark/light mode
+
+📱 Improve mobile responsiveness
